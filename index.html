@@ -2,126 +2,124 @@
 <html lang="te">
 <head>
     <meta charset="UTF-8">
-    <title>దేవాలయ విరాళం</title>
+    <title>దేవాలయ విరాళం - All in One</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        body { 
-            margin:0; 
-            font-family: 'Segoe UI', Arial, sans-serif; 
-            color:white; 
-            text-align:center;
-            background: url('https://i.ibb.co/0VCWz0ZG/19441.jpg') no-repeat center center fixed; 
-            background-size: cover;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.4); 
-            z-index: -1;
-        }
+        body { margin:0; font-family:Arial; color:white; text-align:center; overflow-x: hidden; }
+        #bgvideo { position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
         
         .page { display: none; padding: 20px; min-height: 100vh; box-sizing: border-box; }
         .active { display: block; }
 
         .container, .receipt-box { 
-            width:90%; max-width:400px; margin:auto; margin-top:50px; 
-            background:rgba(0,0,0,0.85); padding:25px; border-radius:15px; 
-            border: 2px solid #ff9800;
+            width:90%; max-width:450px; margin:auto; margin-top:80px; 
+            background:rgba(0,0,0,0.8); padding:30px; border-radius:12px; 
+            border: 1px solid #ff9800;
         }
 
         input { width:100%; padding:12px; margin:10px 0; border:none; border-radius:6px; font-size:16px; box-sizing: border-box; }
-        button { width:100%; padding:12px; background:#ff9800; border:none; border-radius:6px; font-size:18px; color:white; cursor:pointer; font-weight:bold; margin-top:10px; }
+        button { width:100%; padding:12px; background:#ff9800; border:none; border-radius:6px; font-size:16px; color:white; cursor:pointer; font-weight:bold; margin-top:10px; }
         
         table { width:100%; border-collapse:collapse; background:white; color:black; margin-top:15px; border-radius:8px; overflow:hidden; }
-        th { background:#ff9800; color:white; padding:10px; }
-        td { padding:8px; border-bottom:1px solid #ddd; }
+        th { background:#ff9800; color:white; padding:12px; }
+        td { padding:10px; border-bottom:1px solid #ddd; }
         
         .nav-link { color:#ffd54f; text-decoration:none; font-weight:bold; display:inline-block; margin-top:15px; cursor:pointer; }
-        .auto-num-box { background: rgba(255,152,0,0.2); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px dashed #ff9800; }
-        .auto-num { color: #ffd54f; font-weight: bold; font-size: 1.5em; }
-        .del-btn { background:red; color:white; border:none; padding:5px; border-radius:4px; cursor:pointer; }
+        .total-val { font-size:20px; color:#ffd54f; margin:15px; font-weight:bold; }
+        .del-btn { background:red; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; }
     </style>
 </head>
 <body>
 
+<video autoplay muted loop playsinline id="bgvideo">
+    <source src="https://v.ftcdn.net/16/61/35/96/240_F_1661359658_5T8XR3sWFASPlYh4UW4EfMjXbrbUyalg_ST.mp4" type="video/mp4">
+</video>
+
 <div id="homePage" class="page active">
     <div class="container">
         <h2>🛕 ఓం శ్రీ చౌడేశ్వరి దేవియే నమః</h2>
-        <div class="auto-num-box">
-            రసీదు సంఖ్య: <span id="autoReceipt" class="auto-num">1</span>
-        </div>
         <form id="donationForm">
+            <input type="number" id="receiptInput" placeholder="రసీదు సంఖ్య" required>
             <input type="text" id="nameInput" placeholder="భక్తుని పేరు" required>
-            <input type="number" id="amountInput" placeholder="విరాళం మొత్తం (₹)" required>
-            <button type="submit">రసీదు సిద్ధం చేయండి</button>
+            <input type="number" id="amountInput" placeholder="విరాళం మొత్తం" required>
+            <button type="submit">రసీదు తయారు చేయండి</button>
         </form>
-        <span class="nav-link" onclick="showPage('historyPage')">విరాళాల చరిత్ర చూడండి →</span>
-        <br><br>
-        <button onclick="clearAllData()" style="background:gray; font-size: 12px; width: auto; padding: 5px 10px;">పాత డేటా డిలీట్ చేయి (Reset)</button>
+        <span class="nav-link" onclick="showPage('historyPage')">విరాళాల చరిత్ర చూడండి</span>
     </div>
 </div>
 
 <div id="receiptPage" class="page">
     <div class="receipt-box">
-        <h2 style="color:#ff9800;">🛕 విరాళం రసీదు</h2>
+        <h2>🛕 విరాళం రసీదు</h2>
         <hr color="#ff9800">
-        <div style="text-align: left; padding: 10px; line-height: 2;">
-            <p><b>రసీదు సంఖ్య:</b> <span id="resReceipt" style="color:#ffd54f;"></span></p>
-            <p><b>పేరు:</b> <span id="resName"></span></p>
-            <p><b>మొత్తం:</b> ₹ <span id="resAmount"></span></p>
-            <p><b>తేదీ:</b> <span id="resDate"></span></p>
-        </div>
+        <p><b>రసీదు సంఖ్య:</b> <span id="resReceipt"></span></p>
+        <p><b>పేరు:</b> <span id="resName"></span></p>
+        <p><b>మొత్తం:</b> ₹ <span id="resAmount"></span></p>
+        <p><b>తేదీ:</b> <span id="resDate"></span></p>
         <hr color="#ff9800">
-        <button onclick="window.print()">Print</button>
+        <button onclick="window.print()">ప్రింట్ తీసుకోండి</button>
         <br>
-        <span class="nav-link" onclick="showPage('homePage')">← వెనక్కి వెళ్ళు</span>
+        <span class="nav-link" onclick="showPage('homePage')">కొత్త ఎంట్రీ</span> | 
+        <span class="nav-link" onclick="showPage('historyPage')">చరిత్ర</span>
     </div>
 </div>
 
 <div id="historyPage" class="page">
-    <div class="container" style="max-width: 95%;">
-        <h2>🛕 చరిత్ర</h2>
+    <div class="container" style="max-width: 800px;">
+        <h2>🛕 విరాళాల చరిత్ర</h2>
+        <input type="text" id="searchInput" placeholder="పేరు లేదా రసీదుతో వెతకండి..." onkeyup="searchHistory()">
+        <div class="total-val">మొత్తం వసూలు: ₹ <span id="totalDisplay">0</span></div>
+        
         <div style="overflow-x:auto;">
             <table>
                 <thead>
-                    <tr><th>సంఖ్య</th><th>పేరు</th><th>మొత్తం</th><th>Action</th></tr>
+                    <tr>
+                        <th>రసీదు</th>
+                        <th>పేరు</th>
+                        <th>మొత్తం</th>
+                        <th>తేదీ</th>
+                        <th>చర్య</th>
+                    </tr>
                 </thead>
                 <tbody id="historyTableBody"></tbody>
             </table>
         </div>
         <br>
-        <span class="nav-link" onclick="showPage('homePage')">← హోమ్ పేజీ</span>
+        <span class="nav-link" onclick="showPage('homePage')">← తిరిగి హోమ్ పేజీకి</span>
     </div>
 </div>
 
 <script>
+    // డేటా మేనేజ్మెంట్
     let donations = JSON.parse(localStorage.getItem("temple_donations")) || [];
 
-    function updateNextReceiptNumber() {
-        // ఇక్కడ logic మార్చాను: లిస్ట్ లో ఉన్న count + 1 చూపిస్తుంది
-        let nextNum = donations.length + 1;
-        document.getElementById("autoReceipt").innerText = nextNum;
-    }
-
+    // పేజీలు మార్చడానికి ఫంక్షన్
     function showPage(pageId) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById(pageId).classList.add('active');
         if(pageId === 'historyPage') loadHistory();
-        if(pageId === 'homePage') updateNextReceiptNumber();
     }
 
+    // ఫామ్ సబ్మిషన్
     document.getElementById("donationForm").addEventListener("submit", function(e){
         e.preventDefault();
-        let receipt = donations.length + 1; // రసీదు సంఖ్య వరుస క్రమం
+        
+        let receipt = document.getElementById("receiptInput").value;
         let name = document.getElementById("nameInput").value;
         let amount = document.getElementById("amountInput").value;
-        let date = new Date().toLocaleString('en-IN');
+        let date = new Date().toLocaleString();
 
-        donations.push({ receipt, name, amount, date });
+        if(donations.some(d => d.receipt === receipt)) {
+            alert("ఈ రసీదు సంఖ్య ఇప్పటికే ఉంది!");
+            return;
+        }
+
+        // డేటా సేవ్ చేయడం
+        let newDonation = { receipt, name, amount, date };
+        donations.push(newDonation);
         localStorage.setItem("temple_donations", JSON.stringify(donations));
 
+        // రసీదు పేజీలో డేటా చూపించడం
         document.getElementById("resReceipt").innerText = receipt;
         document.getElementById("resName").innerText = name;
         document.getElementById("resAmount").innerText = amount;
@@ -131,31 +129,45 @@
         document.getElementById("donationForm").reset();
     });
 
-    function loadHistory() {
+    // చరిత్రను లోడ్ చేయడం
+    function loadHistory(data = donations) {
         let tableBody = document.getElementById("historyTableBody");
         tableBody.innerHTML = "";
-        donations.forEach((d, index) => {
-            tableBody.innerHTML += `<tr><td>${index + 1}</td><td>${d.name}</td><td>₹${d.amount}</td><td><button class="del-btn" onclick="deleteEntry(${index})">X</button></td></tr>`;
+        let total = 0;
+
+        data.forEach((d, index) => {
+            total += parseInt(d.amount);
+            tableBody.innerHTML += `
+                <tr>
+                    <td>${d.receipt}</td>
+                    <td>${d.name}</td>
+                    <td>₹${d.amount}</td>
+                    <td>${d.date}</td>
+                    <td><button class="del-btn" onclick="deleteEntry(${index})">Delete</button></td>
+                </tr>
+            `;
         });
+        document.getElementById("totalDisplay").innerText = total;
     }
 
+    // సెర్చ్ ఫంక్షన్
+    function searchHistory() {
+        let val = document.getElementById("searchInput").value.toLowerCase();
+        let filtered = donations.filter(d => 
+            d.name.toLowerCase().includes(val) || d.receipt.includes(val)
+        );
+        loadHistory(filtered);
+    }
+
+    // డిలీట్ ఫంక్షన్
     function deleteEntry(index) {
-        donations.splice(index, 1);
-        localStorage.setItem("temple_donations", JSON.stringify(donations));
-        loadHistory();
-        updateNextReceiptNumber();
-    }
-
-    function clearAllData() {
-        if(confirm("మొత్తం పాత డేటాను డిలీట్ చేసి 1 నుండి స్టార్ట్ చేయాలా?")) {
-            localStorage.removeItem("temple_donations");
-            donations = [];
-            updateNextReceiptNumber();
-            alert("డేటా క్లియర్ అయింది. ఇప్పుడు సంఖ్య 1 నుండి వస్తుంది.");
+        if(confirm("ఈ రికార్డును తొలగించాలా?")) {
+            donations.splice(index, 1);
+            localStorage.setItem("temple_donations", JSON.stringify(donations));
+            loadHistory();
         }
     }
-
-    updateNextReceiptNumber();
 </script>
+
 </body>
 </html>
